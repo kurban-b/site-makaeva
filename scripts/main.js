@@ -64,4 +64,24 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+
+    // Функция для плавной прокрутки
+    function smoothScroll(target) {
+        const element = document.querySelector(target);
+        if (element) {
+            element.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    }
+
+    // Обработчики для кнопок записи
+    const appointmentButtons = document.querySelectorAll('.appointment-btn, .consultation-btn');
+    appointmentButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            smoothScroll('#contacts');
+        });
+    });
 });
